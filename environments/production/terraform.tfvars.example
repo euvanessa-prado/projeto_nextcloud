@@ -1,0 +1,47 @@
+# AWS Configuration
+aws_region = "us-east-1"
+
+# ALB Configuration
+alb_name          = "NC-ALB"
+target_group_name = "tg-nc"
+health_check_path = "/status.php"
+
+# ACM Certificate
+certificate_arn = "arn:aws:acm:us-east-1:345901254214:certificate/a120c952-b02a-425a-83f9-a3d5b4beae8b"
+
+# ECS Configuration
+ecs_cluster_name = "ecs-nextcloud"
+ecs_service_name = "nextcloud-service"
+ecs_task_family  = "task-nextcloud"
+
+# Container Configuration
+container_image  = "345901254214.dkr.ecr.us-east-1.amazonaws.com/nextcloud:latest"
+container_cpu    = 512
+container_memory = 2048
+desired_count    = 1
+
+# IAM Roles
+execution_role_arn = "arn:aws:iam::345901254214:role/ecsTaskExecutionRole"
+task_role_arn      = "arn:aws:iam::345901254214:role/ecsTaskExecutionRole"
+
+# EFS
+efs_file_system_id = "fs-03235ccd0f372dc5a"
+
+# Secrets Manager
+db_secret_arn = "arn:aws:secretsmanager:us-east-1:345901254214:secret:rds!cluster-0bfe4fd0-9561-44d2-a5ba-b43e3f22c8b9-apfIh1"
+
+# Database Configuration
+postgres_host = "db-nextcloud.cluster-cw5ci80y8c8z.us-east-1.rds.amazonaws.com"
+postgres_db   = "nextcloud"
+
+# Domain Configuration
+nextcloud_domain = "nextcloud.cloud.flog.br"
+hosted_zone_id   = "Z033139227WMAEWXJWXUS"
+
+# Tags
+tags = {
+  Project     = "Nextcloud"
+  Environment = "Production"
+  ManagedBy   = "Terraform"
+  Owner       = "DevOps Team"
+}
